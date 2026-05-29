@@ -1,0 +1,6 @@
+@Image_prompt_randomizer_HostAddress = http://localhost:5261
+
+GET {{Image_prompt_randomizer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
