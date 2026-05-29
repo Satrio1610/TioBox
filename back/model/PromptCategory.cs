@@ -12,7 +12,7 @@ public partial class PromptCategory : BaseModel
     public bool? IsActive { get; set; }
     
     [ForeignKey(nameof(Parent))]
-    public string? ParentID { get; set; }
+    public Guid? ParentID { get; set; }
 
     
     public virtual PromptCategory? Parent {get; set;}

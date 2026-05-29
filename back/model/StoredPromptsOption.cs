@@ -4,11 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 public partial class StoredPromptsOption : BaseModel
 {
-    [MaxLength(64)]
-    public string? PromptOptionID { get; set; }
+    public Guid? PromptOptionID { get; set; }
 
-    [MaxLength(64)]
-    public string? StoredPromptID { get; set; }
+    public Guid? StoredPromptID { get; set; }
 
     [DefaultValue(true)]
     public bool IsSelected { get; set; }

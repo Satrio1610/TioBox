@@ -4,8 +4,8 @@ using System.ComponentModel.DataAnnotations;
 public abstract class BaseModel
 {
     
-    [Key,MaxLength(64)]
-    public string ObjectId {get; set;}= null!; 
+    [Key]
+    public Guid ObjectId {get; set;}
     public DateTime? CreatedDateTime {get;set;} 
 
     [MaxLength(64)]
