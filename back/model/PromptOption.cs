@@ -10,11 +10,8 @@ public partial class PromptOption : BaseModel
 
     public Guid? OptionParentId { get; set; }
 
-    [DefaultValue(true)]
-    public bool? IsActive { get; set; }
-
-    [ForeignKey(nameof(PromptCategoryId))]
-    public virtual PromptCategory? PromptCategory {get; set;}
+    // [ForeignKey(nameof(PromptCategoryId))]
+    // public virtual PromptCategory? PromptCategory {get; set;}
 
     [ForeignKey(nameof(OptionParentId))]
     public virtual PromptOption? OptionParent {get; set;}

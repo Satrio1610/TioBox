@@ -9,11 +9,11 @@ public partial class StoredPromptsOption : BaseModel
     public Guid? StoredPromptID { get; set; }
 
     [DefaultValue(true)]
-    public bool IsSelected { get; set; }
+    public bool IsSelected { get; set; } = true; 
 
     [ForeignKey(nameof(PromptOptionID))]
     public virtual PromptOption PromptOption {get; set;}
 
-    [ForeignKey(nameof(StoredPromptID))]
-    public virtual StoredPrompt StoredPrompt {get; set;}
+    // [ForeignKey(nameof(StoredPromptID))]
+    // public virtual StoredPrompt StoredPrompt {get; set;}
 }

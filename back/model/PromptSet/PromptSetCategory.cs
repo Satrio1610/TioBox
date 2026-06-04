@@ -1,0 +1,21 @@
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations.Schema;
+
+public partial class PromptSetCategory: BaseModel
+{
+    public Guid? PromptSetID {get; set;}
+    public Guid? PromptCategoryID {get; set;}
+
+    public Guid? ParentFilterID {get; set;}
+
+    public Guid? SetCategoryParentID {get; set;}
+    
+    public bool? IsActive {get; set;} = true; 
+
+    public virtual PromptCategory PromptCategory {get; set;}
+
+    public virtual PromptOption OptionParent {get; set;}
+
+    public virtual ICollection<PromptSetOption> PromptSetOptions {get; set;}= new List<PromptSetOption>();
+    
+}

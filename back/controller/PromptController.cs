@@ -3,6 +3,7 @@ using System.Text.Json;
 using Image_prompt_randomizer;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Asn1.Cmp;
 
 [ApiController]
@@ -15,16 +16,19 @@ public class PromptController: ControllerBase
         PromptCategory pcc = null; 
         using(PromptContext pc = new PromptContext())
         {
-            pcc = pc.Promptcategories.First(); 
+            pcc = pc.Promptcategories
+                .Include(x => x.Options)
+                .Include(x => x.Parent).First(x => x.ObjectId ==  new Guid("edb5ab55-5ff7-11f1-aece-74563c609ad3"));
+            
         }
-
+        var a = pcc.Options; 
         var json = JsonSerializer.Serialize(pcc);
 
         return Ok(json); 
     }
 
     [HttpPost]
-    [Route("{category}")]
+    [Route("category")]
     public ActionResult CreateNewCategory(PromptCategory pcc)
     {
         using(PromptContext pc = new PromptContext())
@@ -35,10 +39,14 @@ public class PromptController: ControllerBase
             {
                 pc.Promptcategories.Add(pcc);
                 pc.SaveChanges(); 
+                return Ok($"Created: {pcc.ObjectId}");
+            }
+            else
+            {
+                return Ok($"Updated: {pcc.ObjectId}");
             }
         }
 
-        return Ok();
     }
     
     [HttpGet]
