@@ -14,15 +14,15 @@ public class PromptController: ControllerBase
     public ActionResult<PromptCategory> GetPromptCategory()
     {
         PromptCategory pcc = null; 
+        var json = ""; 
         using(PromptContext pc = new PromptContext())
         {
-            pcc = pc.Promptcategories
-                .Include(x => x.Options)
-                .Include(x => x.Parent).First(x => x.ObjectId ==  new Guid("edb5ab55-5ff7-11f1-aece-74563c609ad3"));
+            pcc = pc.Promptcategories.First(x => x.ObjectId ==  new Guid("5fec0bc1-5ffa-11f1-aece-74563c609ad3"));
             
-        }
         var a = pcc.Options; 
-        var json = JsonSerializer.Serialize(pcc);
+        
+        json = JsonSerializer.Serialize(pcc);
+        }
 
         return Ok(json); 
     }
