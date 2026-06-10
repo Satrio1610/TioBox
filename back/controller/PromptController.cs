@@ -19,8 +19,6 @@ public class PromptController: ControllerBase
         {
             pcc = pc.Promptcategories.First(x => x.ObjectId ==  new Guid("5fec0bc1-5ffa-11f1-aece-74563c609ad3"));
             
-        var a = pcc.Options; 
-        
         json = JsonSerializer.Serialize(pcc);
         }
 
