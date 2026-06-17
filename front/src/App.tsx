@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 import './App.css'
 import './navbar.tsx'
@@ -6,8 +6,28 @@ import NavBar from './navbar.tsx'
 import Card  from './card.tsx'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [homePrompt, setHomePrompt] = useState(null)
 
+  useEffect(() => {
+    fetch("http://localhost:5261/api/prompt/h")
+    .then((response) => response.json())
+    .then((json) => setHomePrompt(json));
+  },[]);
+
+  let cards = []; 
+  if(homePrompt != null)
+  {
+    console.log("test");
+for (let i = 0; i < homePrompt.result.length; i++) {
+    cards[i] = (
+      <Card c = {`grid-item${i} inactive-card`}
+        h={homePrompt.result[i].title}
+        t={homePrompt.result[i].option}
+        key={i}
+      />
+    );
+  }
+  }
   return (
     <>
     <NavBar />
@@ -19,9 +39,7 @@ function App() {
       </p>
     </div>
     <div className='grid-1-3'> 
-      <Card c={"grid-item-1 inactive-card"}></Card>
-      <Card c={"grid-item-2 inactive-card"}></Card>
-      <Card c={"grid-item-3 inactive-card"}></Card>
+      {cards}
     </div>
     <div>
       If this still does not inspire you, give the wheel another spin to see what other things it can come up with! 

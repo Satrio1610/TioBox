@@ -1,10 +1,10 @@
 
+using System.Data;
 using System.Text.Json;
 using Image_prompt_randomizer;
-using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Org.BouncyCastle.Asn1.Cmp;
+using MySql.Data.MySqlClient;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -24,6 +24,29 @@ public class PromptController: ControllerBase
 
         return Ok(json); 
     }
+
+    [HttpGet]
+    [Route("h")]
+    public ActionResult GetHomePagePrompts()
+    {
+        
+        using(PromptContext pc = new PromptContext())
+        {
+            
+            var outputParameter = new MySqlParameter("@outputparameter", MySqlDbType.JSON);
+            outputParameter.Value = null; 
+            outputParameter.Direction = ParameterDirection.Output;
+            var a = pc.Database.ExecuteSqlRaw( 
+                $@"call homepage_prompts('title/series','character',true,'mood',false, @outputparameter);",
+                outputParameter
+            );
+            Console.WriteLine(outputParameter.Value);
+            return Ok(outputParameter.Value); 
+        }
+
+        return Ok(); 
+    }
+
 
     [HttpPost]
     [Route("category")]

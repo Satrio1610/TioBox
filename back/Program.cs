@@ -4,6 +4,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers(); 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: "testorigin",
+                      policy  =>
+                      {    policy.AllowAnyHeader()
+                                .AllowAnyMethod()
+                                .AllowCredentials()
+                                .WithOrigins(@"http://localhost"); 
+                  
+                      });
+});
 
 var app = builder.Build();
 
@@ -14,6 +25,6 @@ if (app.Environment.IsDevelopment())
 }
 
 //app.UseHttpsRedirection();
-
+app.UseCors("testorigin");
 app.MapControllers();
 app.Run();
