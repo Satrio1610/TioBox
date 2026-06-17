@@ -1,5 +1,5 @@
 import homeIcon from './assets/wrtl.png'
-
+import { NavLink } from 'react-router';
 function NavBar() 
 {
     return<>
@@ -7,10 +7,10 @@ function NavBar()
         <div className='container'>
             <nav>
                 <ul>
-                    <li className="homeNav"><a href="" ><img src={homeIcon} />WRTL</a></li>
-                    <li><a href="">Drawing Prompt</a></li>
-                    <li><a href="">Gallery</a></li>
-                    <li className="abtNav"><a href="">About</a></li>
+                    <li className="homeNav"><NavLink to="/"><img src={homeIcon} />WRTL</NavLink></li>
+                    <li><NavLink to="/prompt">Drawing Prompt</NavLink></li>
+                    <li><NavLink to="/gallery">Gallery</NavLink></li>
+                    <li className="abtNav"><NavLink to="/about">About</NavLink></li>
                 </ul>
             </nav>
         </div>
