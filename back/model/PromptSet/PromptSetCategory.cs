@@ -1,6 +1,9 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
+/// <summary>
+/// Categories selected to form a set of prompt 
+/// </summary>
 public partial class PromptSetCategory: BaseModel
 {
     public Guid? PromptSetID {get; set;}

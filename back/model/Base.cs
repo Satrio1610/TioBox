@@ -34,3 +34,9 @@ public abstract class BaseModel
     }
 
 }
+
+public abstract class DTBase
+{
+    public string? ClientID {get; set;}
+    public string? Name { get; set;}
+}

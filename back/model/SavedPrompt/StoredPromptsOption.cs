@@ -17,3 +17,15 @@ public partial class StoredPromptsOption : BaseModel
     // [ForeignKey(nameof(StoredPromptID))]
     // public virtual StoredPrompt StoredPrompt {get; set;}
 }
+
+
+/// <summary>
+/// 
+/// </summary>
+public partial class DTResultSetOption: DTBase
+{
+    public bool? IsSelected {get; set;}
+    public Guid? PromptCategoryID {get; set;}
+    public Guid? PromptOptionID {get; set;}
+}
+

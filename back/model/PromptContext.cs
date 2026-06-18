@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using  Microsoft.EntityFrameworkCore.Proxies;
 
 namespace Image_prompt_randomizer;
 
@@ -9,6 +8,7 @@ public partial class PromptContext : DbContext
 {
     public PromptContext()
     {
+        
     }
 
     public PromptContext(DbContextOptions<PromptContext> options)
@@ -31,10 +31,9 @@ public partial class PromptContext : DbContext
     public virtual DbSet<PromptSetOption> PromptSetOptions{get; set;}
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder
-        .UseLazyLoadingProxies()
-        .UseMySQL("server=localhost;uid=root;pwd=PerluKerja94!;database=testprompt");
+    {
+        
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -113,8 +112,8 @@ public partial class PromptContext : DbContext
  
             entity
             .HasOne(e => e.OptionParent)
-            .WithOne()
-            .HasForeignKey<PromptOption>(e => e.OptionParentId)
+            .WithMany()
+            .HasForeignKey(e => e.OptionParentId)
             .IsRequired(false);
 
             // entity

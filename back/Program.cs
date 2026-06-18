@@ -1,9 +1,23 @@
+
+using Image_prompt_randomizer;
+using Microsoft.EntityFrameworkCore;
+using  Microsoft.EntityFrameworkCore.Proxies;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers(); 
+
+builder.Services.AddDbContext<PromptContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("Database")
+     ?? throw new InvalidOperationException("Connection string"
+        + "database' not found.");
+    options.UseMySQL(connectionString);
+});
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: "testorigin",
@@ -11,7 +25,7 @@ builder.Services.AddCors(options =>
                       {    policy.AllowAnyHeader()
                                 .AllowAnyMethod()
                                 .AllowCredentials()
-                                .WithOrigins(@"http://localhost"); 
+                                .WithOrigins(@"http://localhost:5173"); 
                   
                       });
 });

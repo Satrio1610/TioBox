@@ -16,5 +16,10 @@ public partial class PromptCategory : BaseModel
     
     public  virtual PromptCategory? Parent {get; set;}
     
-    public  virtual ICollection<PromptOption> Options {get; set;} = new List<PromptOption>();
+    public virtual ICollection<PromptOption> Options {get; set;} = new List<PromptOption>();
+}
+
+public partial class DPromptCategory : DTBase
+{
+    
 }

@@ -1,6 +1,10 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
+/// <summary>
+/// Options tied to the Categories selected to form the prompt set for random prompt generation 
+/// User can choose to set an option as inactive. when its set to inactive, they will not appear as possibler esult
+/// </summary>
 public partial class PromptSetOption: BaseModel
 {
     public string? Name {get; set;}
@@ -15,3 +19,12 @@ public partial class PromptSetOption: BaseModel
     
     public virtual PromptOption PromptOption {get; set;}
 }
+
+public partial class DTPromptSetOption : DTBase
+{
+    public bool? IsActive {get; set;}
+    public Guid? CategoryClientID {get; set;}
+    public Guid? OptionClientID {get; set;}
+}
+
+
