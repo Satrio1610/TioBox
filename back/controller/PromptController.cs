@@ -1,6 +1,6 @@
 
 using System.Data;
-using System.Text.Json;
+using System.Linq; 
 using Image_prompt_randomizer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +50,32 @@ public class PromptController: ControllerBase
 
         Console.WriteLine(outputParameter.Value);
         return Ok(outputParameter.Value); 
+    }
+
+    [HttpGet]
+    [Route("SetsSetup")]
+    public ActionResult GetPromptSet()
+    {
+        var sets = _pc.PromptSets
+        .Include(x => x.SetCategories)
+        .ThenInclude(x => x.PromptCategory)
+        .Select(
+            ps => new DTStoredPrompt
+            {
+                PromptSetName =  ps.Name,
+                ClientID = ps.ClientID,
+                StoredOptions = ps.SetCategories.Select(x => new DTStoredPromptOption{
+                                                          IsSelected = false,
+                                                          PromptCategoryClientID = x.PromptCategory.ClientID, 
+                                                          PromptCategoryName = x.PromptCategory.Name,      
+                                                        }).ToList()
+
+            }
+        ).ToList();  
+
+        sets.ForEach(x => x.StoredOptions.ForEach( x => x.ClientID = Guid.NewGuid().ToString()));
+
+        return Ok(sets); 
     }
 
 }
