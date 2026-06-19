@@ -168,8 +168,8 @@ public partial class PromptContext : DbContext
         modelBuilder.Entity<PromptSet>(entity =>
         {
             entity.ToTable("promptset");
-            
-             entity.Property(e => e.Name)
+
+            entity.Property(e => e.Name)
                     .HasMaxLength(200)
                     .HasColumnName("name");
 
@@ -201,6 +201,10 @@ public partial class PromptContext : DbContext
             .HasMaxLength(64)
             .HasColumnName("ParentFilterID");
             
+            entity
+            .HasOne(e => e.OptionParent)
+            .WithOne()
+            .HasForeignKey<PromptSetCategory>(e => e.ParentFilterID);
 
             entity
             .HasMany(e => e.PromptSetOptions)
