@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
@@ -38,5 +39,6 @@ public abstract class BaseModel
 public abstract class DTBase
 {
     public string? ClientID {get; set;}
-    public string? Name { get; set;}
+
+    public DateTime? CreatedDateTime {get; set;}
 }

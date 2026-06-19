@@ -6,7 +6,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 /// </summary>
 public partial class PromptSet : BaseModel
 {
-    public string Name {get; set;}
+   public string Name {get; set;}
+   
     [DefaultValue(true)]
     public bool IsActive { get; set; }
 
@@ -15,12 +16,10 @@ public partial class PromptSet : BaseModel
  }
 
 
+// used in the 
 public class DTPromptSet : DTBase
 {
-   public DTPromptSetResult SetResult {get; set;}   
-}
-
-public class DTPromptSetResult
-{
-    List<DTResultSetOption> ResultOptions {get; set;}
+   //public DTPromptSetResult SetResult {get; set;}
+   public bool IsActive {get; set;}
+   public List<DTPromptSetCategory> SetCategories {get; set;}
 }

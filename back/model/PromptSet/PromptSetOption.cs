@@ -23,8 +23,9 @@ public partial class PromptSetOption: BaseModel
 public partial class DTPromptSetOption : DTBase
 {
     public bool? IsActive {get; set;}
-    public Guid? CategoryClientID {get; set;}
-    public Guid? OptionClientID {get; set;}
+    public string? CategoryClientID {get; set;}
+    public string? OptionClientID {get; set;}
+
 }
 
 
