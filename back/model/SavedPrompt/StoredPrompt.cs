@@ -19,5 +19,5 @@ public class DTStoredPrompt : DTBase
     public string? PromptSetClientID {get; set;}
 
     public string? PromptSetName {get; set;}
-    public List<DTStoredPromptOption> StoredOptions {get; set;}
+    public List<DTStoredPromptOption> StoredOptions {get; set;} = new List<DTStoredPromptOption>();
 }

@@ -207,6 +207,11 @@ public partial class PromptContext : DbContext
             .HasForeignKey<PromptSetCategory>(e => e.ParentFilterID);
 
             entity
+            .HasOne(e => e.PromptSetCategoryParent)
+            .WithMany()
+            .HasForeignKey(e => e.SetCategoryParentID);
+
+            entity
             .HasMany(e => e.PromptSetOptions)
             .WithOne()
             .HasForeignKey(e => e.PromptSetCategoryID);
@@ -215,7 +220,7 @@ public partial class PromptContext : DbContext
 
         modelBuilder.Entity<PromptSetOption>(entity =>
         {
-            entity.ToTable("promptsetoptions");
+            entity.ToTable("promptsetoption");
             
             entity.Property(e => e.Name)
                     .HasMaxLength(200)
@@ -229,8 +234,8 @@ public partial class PromptContext : DbContext
 
             entity
             .HasOne<PromptOption>(e => e.PromptOption)
-            .WithOne() 
-            .HasForeignKey<PromptSetOption>(e => e.ObjectId);           
+            .WithMany() 
+            .HasForeignKey(e => e.PromptOptionID);           
             
         });
 

@@ -9,8 +9,8 @@ public partial class StoredPromptsOption : BaseModel
 
     public Guid? StoredPromptID { get; set; }
 
-    [DefaultValue(true)]
-    public bool IsSelected { get; set; } = true; 
+    [DefaultValue(false)]
+    public bool IsSelected { get; set; } = false; 
 
     [ForeignKey(nameof(PromptOptionID))]
     public virtual PromptOption PromptOption {get; set;}
@@ -25,9 +25,9 @@ public partial class StoredPromptsOption : BaseModel
 /// </summary>
 public partial class DTStoredPromptOption
 {
-    public string? ClientID {get; set;}
+    [DefaultValue(false)]
     public bool? IsSelected {get; set;}
-    public string? PromptCategoryClientID {get; set;}
+    public string? PromptSetCategoryClientID {get; set;}
     public string? PromptOptionClientID {get; set;}
 
     public string? PromptCategoryName {get; set;}

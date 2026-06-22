@@ -115,25 +115,34 @@ export default function Prompt() {
               key="6"
           /></>
     }
-
-    
   }
 
   function onPromptSelectionChange()
   {
     var selectedOptions = SelectionRef.current.selectedOptions;
-
+    
     // will only take 1
     setSetIndex(parseInt(selectedOptions[0].value));
+  }
+
+  function RandomizePrompt()
+  {
+    var curPrompt = PromptSet[SetIndex];
+    fetch(`http://localhost:5261/api/prompt/PromptPageSet?clientid=${curPrompt.promptSetClientID}`)
+    .then((response) => response.json())
+    .then((json) => {
+      var x = PromptSet.slice();
+      x[SetIndex] = json[0]; 
+      setPromptSet(x)});
   }
   
   const SelectionRef = useRef(null);
   const [PromptSet, setPromptSet] = useState(null);
-  const [SetIndex, setSetIndex] = useState(1);
+  const [SetIndex, setSetIndex] = useState(0);
     useEffect(() => {try {
-            fetch("http://localhost:5261/api/prompt/setssetup")
+            fetch("http://localhost:5261/api/prompt/PromptPageSet")
             .then((response) => response.json())
-            .then((json) => {setPromptSet(json); setSetIndex(0)});
+            .then((json) => {setPromptSet(json);});
         }
         catch(error)
         {
@@ -155,6 +164,9 @@ export default function Prompt() {
         <div className='grid-1-3'>
            {renderCards()}
         </div>     
+      </div>
+      <div>
+        <button onClick={RandomizePrompt}>test</button>
       </div>
     </div>
     </>
